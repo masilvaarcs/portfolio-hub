@@ -49,4 +49,4 @@ npx serve .
 
 ## Autor
 
-**Marcos Santos da Silva** — Desenvolvedor autônomo na Sites Que Vendem desde abril de 2026, disponível para oportunidades. [WhatsApp](https://wa.me/5551984228067) | [E-mail](mailto:masilva.arcs@gmail.com) | [LinkedIn](https://www.linkedin.com/in/marcosprogramador/) | [GitHub](https://github.com/masilvaarcs) | [Currículo](CV_Marcos_Santos_da_Silva.pdf)
+**Marcos Santos da Silva** — Desenvolvedor autônomo na Sites Que Vendem desde abril de 2026, disponível para oportunidades. [WhatsApp](https://wa.me/5551984228067) | [E-mail](mailto:masilva.arcs@gmail.com) | [LinkedIn](https://www.linkedin.com/in/marcosprogramador/) | [GitHub](https://github.com/masilvaarcs) | [Currículo](https://drive.google.com/file/d/1G4jCOAyv61Dr6J5myUGUlcqSTpSvOmY4/view?usp=drivesdk)
