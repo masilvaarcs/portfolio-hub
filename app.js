@@ -17,6 +17,8 @@ const CURATED_PROJECTS = [
   "mural-digital-maui",
 ];
 
+const CURATED_FALLBACK = [{"name": "service-health-dashboard", "description": "BrApiMonitor — Monitor de saúde em tempo real para APIs públicas brasileiras. Blazor Server .NET 10 + SignalR + SQLite.", "language": "C#", "html_url": "https://github.com/masilvaarcs/service-health-dashboard", "stargazers_count": 0, "updated_at": "2026-04-08T19:19:26Z"}, {"name": "smart-menu-saas", "description": "SmartMenu SaaS — Plataforma de cardapios digitais com QR Code. Blazor WASM .NET 10 + Minimal APIs + SQLite + JWT.", "language": "C#", "html_url": "https://github.com/masilvaarcs/smart-menu-saas", "stargazers_count": 0, "updated_at": "2026-04-08T19:19:27Z"}, {"name": "job-classifier-dotnet", "description": "Servico primario gRPC em .NET (ASP.NET Core) - Job Classifier", "language": "C#", "html_url": "https://github.com/masilvaarcs/job-classifier-dotnet", "stargazers_count": 0, "updated_at": "2026-09-19T07:41:45Z"}, {"name": "congregation-meeting-scheduler", "description": "Programacao Mecanica de Reunioes Congregacionais — FastAPI + Vue.js 3 + MongoDB + Docker. Export Excel/PDF formatado.", "language": "Python", "html_url": "https://github.com/masilvaarcs/congregation-meeting-scheduler", "stargazers_count": 0, "updated_at": "2026-04-11T20:26:33Z"}, {"name": "stack-radar", "description": "PDF → PyMuPDF → RabbitMQ → WebSocket → Live UI | FastAPI + pika + Docker", "language": "HTML", "html_url": "https://github.com/masilvaarcs/stack-radar", "stargazers_count": 0, "updated_at": "2026-04-14T17:34:28Z"}, {"name": "smart-gallery-maui", "description": "Cross-platform .NET MAUI 10 client for Smart Gallery AWS. Gallery, Upload with AI tags, Dashboard, 4 platforms. MVVM + CommunityToolkit.", "language": "C#", "html_url": "https://github.com/masilvaarcs/smart-gallery-maui", "stargazers_count": 0, "updated_at": "2026-04-16T15:28:23Z"}, {"name": "banana-auth-api", "description": "Serviço de autenticação e emissão de tokens JWT — Banana Ltda. Room Booking System", "language": "C#", "html_url": "https://github.com/masilvaarcs/banana-auth-api", "stargazers_count": 0, "updated_at": "2026-05-14T17:39:58Z"}, {"name": "mural-digital-maui", "description": "Gerador de Mural On-Line para WhatsApp - .NET MAUI", "language": "C#", "html_url": "https://github.com/masilvaarcs/mural-digital-maui", "stargazers_count": 2, "updated_at": "2026-04-30T15:16:15Z"}];
+
 // Language color map
 const LANG_COLORS = {
   Python: "#3776AB",
@@ -71,9 +73,9 @@ async function loadGitHubData() {
     const profileRes = await fetch(API_BASE);
     const profile = await profileRes.json();
 
-    // Set avatar
+    // Set avatar (fallback estático já está no HTML)
     const avatar = document.getElementById("avatarImg");
-    avatar.src = profile.avatar_url;
+    if (profile.avatar_url) avatar.src = profile.avatar_url;
 
     // Load repos
     const reposRes = await fetch(`${API_BASE}/repos?per_page=100&sort=updated`);
@@ -101,6 +103,13 @@ async function loadGitHubData() {
     setupFilters(publicRepos);
   } catch (err) {
     console.error("Error loading GitHub data:", err);
+    // Contadores estáticos: nunca deixar zerado se a API falhar/limitar
+    document.getElementById("repoCount").textContent = CURATED_PROJECTS.length;
+    document.getElementById("langCount").textContent = 3;
+    document.getElementById("starCount").textContent = 29;
+    renderProjects(CURATED_FALLBACK);
+    setupFilters(CURATED_FALLBACK);
+    return;
     document.getElementById("projectsGrid").innerHTML =
       '<p style="color:#c0392b; font-family: var(--font-hand); font-size: 1.2rem;">Erro ao carregar projetos. Tente novamente.</p>';
   }
