@@ -139,6 +139,10 @@ body {
 }
 
 .cover-label-role {
+  display: block;
+  width: fit-content;
+  max-width: 90%;
+  margin: 6px auto 0;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   opacity: 0.8;

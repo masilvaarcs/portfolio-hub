@@ -161,6 +161,19 @@ const timeline = [
     ],
     detail: 'Ciclo completo <span class="tl-highlight">ponta a ponta</span>: Angular → WebAPI RESTful → WebServices SOAP → SQL Server → hardware TCR físico. 25 componentes Angular (84% das rotas). Scripts Python para dashboards. Setup Installer automatizado NSIS+PowerShell. POC em .NET MAUI. <span class="tl-highlight">Promovido internamente</span>. Uso estratégico de GitHub Copilot e Claude AI para análise de arquitetura e decisões técnicas complexas.',
   },
+  {
+    era: 'era-ai',
+    period: 'Abr 2026 – atual',
+    company: 'Sites Que Vendem',
+    role: 'Desenvolvedor Autônomo · Full Stack Sênior',
+    tags: [
+      { l: '.NET C#',   c: 'tag-net'   },
+      { l: 'Angular',   c: 'tag-front' },
+      { l: 'Sites',     c: 'tag-front' },
+      { l: 'Automações',c: 'tag-ai'    },
+    ],
+    detail: 'Atuação autônoma com sites, sistemas e automações para pequenos negócios, unindo <span class="tl-highlight">29 anos de experiência</span> em sistemas críticos. Disponível para oportunidades como desenvolvedor e em funções administrativas/de suporte.',
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -210,7 +223,7 @@ const uniques = [
   {
     icon: '🏦',
     title: 'Mentalidade de sistemas críticos formada no bancário',
-    desc: 'O primeiro projeto foi câmbio bancário no Banrisul em 1997. Essa mentalidade de "erro tem custo real" é formativa, não adquirida em curso. Vinte e sete anos depois, ainda atua em ambientes de alta criticidade operacional.',
+    desc: 'O primeiro projeto foi câmbio bancário no Banrisul em 1997. Essa mentalidade de "erro tem custo real" é formativa, não adquirida em curso. Vinte e nove anos depois, ainda atua em ambientes de alta criticidade operacional.',
   },
   {
     icon: '🤖',

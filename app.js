@@ -5,6 +5,17 @@
 
 const GITHUB_USER = "masilvaarcs";
 const API_BASE = `https://api.github.com/users/${GITHUB_USER}`;
+// Curadoria: apenas projetos mais fortes, sem listar todos os repositórios.
+const CURATED_PROJECTS = [
+  "service-health-dashboard",
+  "smart-menu-saas",
+  "job-classifier-dotnet",
+  "congregation-meeting-scheduler",
+  "stack-radar",
+  "smart-gallery-maui",
+  "banana-auth-api",
+  "mural-digital-maui",
+];
 
 // Language color map
 const LANG_COLORS = {
@@ -68,14 +79,15 @@ async function loadGitHubData() {
     const reposRes = await fetch(`${API_BASE}/repos?per_page=100&sort=updated`);
     const repos = await reposRes.json();
 
-    // Filter only public non-fork repos
-    const publicRepos = repos.filter((r) => !r.fork && !r.private);
+    // Apenas seleção curada, na ordem definida acima
+    const byName = new Map(repos.map((r) => [r.name, r]));
+    const publicRepos = CURATED_PROJECTS.map((name) => byName.get(name)).filter((r) => r && !r.fork && !r.private);
 
     // Count unique languages
     const languages = new Set(publicRepos.map((r) => r.language).filter(Boolean));
 
     // Count stars
-    const totalStars = publicRepos.reduce((sum, r) => sum + r.stargazers_count, 0);
+    const totalStars = 29; // anos de experiência
 
     // Animate counters
     animateCounter("repoCount", publicRepos.length);

@@ -1,6 +1,6 @@
 # Portfolio Hub - Marcos Silva
 
-Portfolio interativo com visual de **caderno/notebook** — interface surpreendente que lista dinamicamente todos os repositórios públicos do GitHub.
+Portfolio interativo com visual de **caderno/notebook** — Desenvolvedor Full Stack Sênior, 29 anos de experiência, com projetos selecionados do GitHub.
 
 ## Conceito
 
@@ -17,9 +17,9 @@ A interface simula um caderno real com:
 | Aba | Conteúdo |
 |-----|----------|
 | Sobre | Perfil, avatar GitHub, contadores animados |
-| Projetos | Grid de repos com filtro por linguagem |
+| Projetos | Seleção curada de projetos fortes, com filtro por linguagem |
 | Skills | Tags organizadas por categoria |
-| Contato | LinkedIn, GitHub, email |
+| Contato | WhatsApp, e-mail, LinkedIn, GitHub e currículo em PDF |
 
 ## Stack
 
@@ -49,4 +49,4 @@ npx serve .
 
 ## Autor
 
-**Marcos Silva** — [LinkedIn](https://www.linkedin.com/in/marcosprogramador/) | [GitHub](https://github.com/masilvaarcs)
+**Marcos Santos da Silva** — Desenvolvedor autônomo na Sites Que Vendem desde abril de 2026, disponível para oportunidades. [WhatsApp](https://wa.me/5551984228067) | [E-mail](mailto:masilva.arcs@gmail.com) | [LinkedIn](https://www.linkedin.com/in/marcosprogramador/) | [GitHub](https://github.com/masilvaarcs) | [Currículo](CV_Marcos_Santos_da_Silva.pdf)
