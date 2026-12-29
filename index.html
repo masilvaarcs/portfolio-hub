@@ -117,12 +117,69 @@ body.code-mode .contact-panel{background:#071224}
 h2.unroll::after{display:none}
 .card.unroll{transition:box-shadow .25s}
 @media(prefers-reduced-motion:reduce){.unroll{transform:none!important;clip-path:none!important;opacity:1!important}.unroll::after{display:none}}
+
+/* ===== Cards-folha refinados (prévia): papel com textura, sombra de folha levantada, selo de stack ===== */
+.grid{gap:26px}
+.card{
+ padding:30px 26px 24px;
+ background:
+  linear-gradient(225deg,transparent 0 30px,#cfc7ab 31px,#efe9d6 38px,transparent 39px),
+  radial-gradient(120% 90% at 15% 0%,#fffef9 0%,transparent 55%),
+  repeating-linear-gradient(0deg,transparent 0 27px,#0b4f8a0d 27px 28px),
+  repeating-linear-gradient(93deg,#00000008 0 1px,transparent 1px 4px),
+  linear-gradient(165deg,#fffef8,#f6f1e1 62%,#eae3cf);
+ border:1px solid #fffdf4;
+ border-radius:4px 26px 4px 26px;
+ box-shadow:0 1px 1px #000c,0 14px 16px -12px #000d,0 30px 30px -18px #000e,0 52px 44px -30px #000f;
+ transition:transform .35s cubic-bezier(.2,.9,.25,1.25),box-shadow .35s ease,rotate .35s ease;
+ overflow:visible;
+}
+/* sombras das bordas levantadas, acompanhando a curvatura da folha */
+.card::before,.card::after{content:"";position:absolute;bottom:0;width:42%;height:16px;z-index:0;filter:blur(9px);background:#5b4a1e;opacity:.20;pointer-events:none;transition:opacity .35s}
+.card::before{left:12px;transform:rotate(-3.5deg);border-radius:50%}
+.card::after{right:12px;transform:rotate(3.5deg);border-radius:50%}
+/* fita adesiva translúcida segurando a folha */
+.card .tape{position:absolute;top:-7px;left:50%;width:104px;height:26px;transform:translateX(-50%) rotate(-2deg);
+ background:linear-gradient(100deg,#5eead455,#38bdf866 55%,#5eead44d);
+ border-left:1px dashed #ffffff55;border-right:1px dashed #ffffff55;
+ box-shadow:0 3px 6px -3px #000a;backdrop-filter:blur(1px);z-index:2}
+.grid .card:nth-child(even) .tape{transform:translateX(-50%) rotate(2.2deg);background:linear-gradient(100deg,#fbbf2455,#f59e0b66 55%,#fbbf244d)}
+/* número fantasma do projeto */
+.card .num{position:absolute;right:16px;bottom:2px;font:900 4.6rem/1 Georgia,serif;color:#0b4f8a14;pointer-events:none;z-index:0}
+.card h3{position:relative;z-index:1;font-size:1.28rem;line-height:1.25;letter-spacing:-.01em;color:#083d6e;margin-right:64px}
+.card h3::after{content:"";display:block;width:44px;height:4px;border-radius:99px;margin-top:9px;background:linear-gradient(90deg,#0ea5a4,#38bdf8)}
+.card p{position:relative;z-index:1;color:#37465a;font-size:.99rem;margin:12px 0 16px}
+/* selo/etiqueta da stack, como carimbo colado */
+.card .lang{position:absolute;top:20px;right:-8px;z-index:2;transform:rotate(4deg);
+ background:linear-gradient(145deg,#065f46,#047857);color:#ecfdf5;font:800 .8rem ui-monospace,Menlo,Consolas,monospace;
+ padding:6px 13px;border-radius:3px 12px 3px 12px;box-shadow:0 8px 14px -6px #000c,inset 0 1px 0 #ffffff55;letter-spacing:.04em}
+.grid .card:nth-child(even) .lang{transform:rotate(-4deg);background:linear-gradient(145deg,#1d4ed8,#0b4f8a)}
+.card a{position:relative;z-index:1;display:inline-block;color:#083d6e;text-decoration:none;border-bottom:2px solid #5eead4;padding-bottom:1px}
+.card a:hover{color:#047857;border-bottom-color:#047857}
+/* brilho varrendo o papel ao pegar a folha */
+.card .shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1}
+.card .shine::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:45%;transform:rotate(18deg);
+ background:linear-gradient(90deg,transparent,#ffffff70,transparent);transition:left .7s ease}
+.card:hover{rotate:0deg;transform:translateY(-12px) scale(1.015);
+ box-shadow:0 2px 2px #000b,0 24px 24px -14px #000d,0 48px 42px -22px #000e,0 76px 60px -36px #000f}
+.card:hover::before,.card:hover::after{opacity:.10}
+.card:hover .shine::before{left:130%}
+body.code-mode .card .tape,body.code-mode .card .num,body.code-mode .card .shine{display:none}
+body.code-mode .card::before,body.code-mode .card::after{display:none}
+@media(max-width:640px){
+ .grid{gap:34px}
+ .card{padding:28px 22px 22px}
+ .card h3{font-size:1.18rem;margin-right:56px}
+ section{margin:44px 0}
+}
+@media(prefers-reduced-motion:reduce){.card,.card .shine::before{transition:none!important}.card:hover{transform:none}}
+
 @media(max-width:640px){#codeToggle{top:10px;right:10px;padding:8px 12px;font-size:.85rem}}
 </style></head><body>
 <button id="codeToggle" aria-pressed="false" title="Alternar trechos da página para código">&lt;/&gt; Ver em código</button>
 <canvas id="bg" aria-hidden="true"></canvas><div class="glow g1"></div><div class="glow g2"></div>
 <header><div class="wrap">
-<p class="eyebrow">Portfólio v3.0 · prévia · Gravataí/RS · remoto para todo o Brasil</p>
+<p class="eyebrow">Portfólio v3.0 · cards refinados · prévia · Gravataí/RS · remoto para todo o Brasil</p>
 <h1 aria-label="Marcos Santos da Silva"><span class="scramble" data-text="Marcos Santos">Marcos Santos</span><br><span class="scramble" data-text="da Silva">da Silva</span></h1>
 <p class="role scramble" data-text="Desenvolvedor Full Stack — 29 anos de experiência">Desenvolvedor Full Stack — 29 anos de experiência</p>
 <p class="lead">Programo desde 1997. Forte em .NET/C#, Angular e bancos de dados, com anos de sistemas críticos de RH/DP e ERP. Python entra no meu dia a dia desde a época da Brazpine, como apoio aos projetos principais: scripts, automação, dashboards, análise de logs e serviços à parte. Hoje também faço sites para pequenos negócios na Sites Que Vendem, desde abril de 2026. Disponibilidade imediata.</p>
@@ -164,7 +221,7 @@ const projects=[
 ["smart-gallery-maui","Cliente .NET MAUI 10 para Smart Gallery AWS: galeria, upload com tags de IA e dashboard.","C#"],
 ["banana-auth-api","Autenticação e emissão de tokens JWT — Room Booking System.","C#"],
 ["mural-digital-maui","Gerador de mural on-line para WhatsApp — .NET MAUI.","C#"]];
-document.getElementById('cards').innerHTML=projects.map(p=>`<article class="glass card tilt unroll"><h3>${p[0]}</h3><p>${p[1]}</p><span class="lang">${p[2]}</span><br><a href="https://github.com/masilvaarcs/${p[0]}" target="_blank" rel="noopener">Abrir no GitHub →</a></article>`).join('');
+document.getElementById('cards').innerHTML=projects.map((p,i)=>`<article class="glass card tilt unroll"><span class="tape" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span><span class="num" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="lang">${p[2]}</span><h3>${p[0]}</h3><p>${p[1]}</p><a href="https://github.com/masilvaarcs/${p[0]}" target="_blank" rel="noopener">Abrir no GitHub →</a></article>`).join('');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
