@@ -118,7 +118,7 @@ h2.unroll::after{display:none}
 .card.unroll{transition:box-shadow .25s}
 @media(prefers-reduced-motion:reduce){.unroll{transform:none!important;clip-path:none!important;opacity:1!important}.unroll::after{display:none}}
 
-/* ===== Cards-folha refinados (prévia): papel com textura, sombra de folha levantada, selo de stack ===== */
+/* ===== Cards-folha refinados: papel com textura, sombra de folha levantada, selo de stack ===== */
 .grid{gap:26px}
 .card{
  padding:30px 26px 24px;
@@ -175,52 +175,69 @@ body.code-mode .card::before,body.code-mode .card::after{display:none}
 @media(prefers-reduced-motion:reduce){.card,.card .shine::before{transition:none!important}.card:hover{transform:none}}
 
 @media(max-width:640px){#codeToggle{top:10px;right:10px;padding:8px 12px;font-size:.85rem}}
+
+/* ===== Correção mobile (print 29/12): sem corte lateral e botão sem cobrir texto ===== */
+#codeToggle{background:#0a1830d9;backdrop-filter:blur(8px)}
+@media(max-width:640px){
+ html,body{overflow-x:clip}
+ body{padding-bottom:76px}
+ .wrap{max-width:100%;padding:0 16px}
+ header{padding-top:40px}
+ .skills,.contact{grid-template-columns:minmax(0,1fr)}
+ .skills>.glass,.contact-panel,.glass{min-width:0}
+ .glass h3,h2{overflow-wrap:anywhere}
+ /* rolo só recorta na vertical, com folga lateral pra nunca cortar título/card */
+ .unroll{clip-path:inset(-28px -14px calc((1 - var(--u))*58%) -14px round 16px);transform:perspective(950px) rotateX(calc((1 - var(--u))*-46deg))}
+ .card .lang{right:8px}
+ /* botão sai do topo e vai pra baixo, menor e translúcido, sem tapar o texto */
+ #codeToggle{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:14px;padding:8px 12px;font-size:.82rem;background:#0a1830b8;opacity:.95}
+}
 </style></head><body>
 <button id="codeToggle" aria-pressed="false" title="Alternar trechos da página para código">&lt;/&gt; Ver em código</button>
 <canvas id="bg" aria-hidden="true"></canvas><div class="glow g1"></div><div class="glow g2"></div>
 <header><div class="wrap">
-<p class="eyebrow">Portfólio v3.0 · cards refinados · prévia · Gravataí/RS · remoto para todo o Brasil</p>
+<p class="eyebrow">Gravataí/RS · Remoto para todo o Brasil</p>
 <h1 aria-label="Marcos Santos da Silva"><span class="scramble" data-text="Marcos Santos">Marcos Santos</span><br><span class="scramble" data-text="da Silva">da Silva</span></h1>
 <p class="role scramble" data-text="Desenvolvedor Full Stack — 29 anos de experiência">Desenvolvedor Full Stack — 29 anos de experiência</p>
-<p class="lead">Programo desde 1997. Forte em .NET/C#, Angular e bancos de dados, com anos de sistemas críticos de RH/DP e ERP. Python entra no meu dia a dia desde a época da Brazpine, como apoio aos projetos principais: scripts, automação, dashboards, análise de logs e serviços à parte. Hoje também faço sites para pequenos negócios na Sites Que Vendem, desde abril de 2026. Disponibilidade imediata.</p>
+<p class="lead">Programo desde 1997, com especialidade em .NET/C#, Angular e bancos de dados e experiência em sistemas críticos de RH/DP e ERP. Utilizo Python no dia a dia desde o período na Brazpine, como apoio aos projetos principais: scripts, automação, dashboards, análise de logs e serviços complementares. Desde abril de 2026, também desenvolvo sites para pequenos negócios pela Sites Que Vendem. Disponibilidade imediata.</p>
 <div class="badges"><span class="scramble" data-text=".NET / C#">.NET / C#</span><span class="scramble" data-text="Angular">Angular</span><span class="scramble" data-text="SQL Server">SQL Server</span><span class="scramble" data-text="PostgreSQL">PostgreSQL</span><span class="scramble" data-text="Docker">Docker</span><span class="scramble" data-text="Azure">Azure</span><span class="scramble" data-text="Python · apoio">Python · apoio</span></div>
 <nav class="cta" aria-label="Contato rápido">
 <a class="btn whats" href="#" id="cvBtn">⬇ Baixar currículo (PDF)</a>
 <button class="btn mail" id="audioBtn" aria-pressed="false">▶ Ouvir apresentação</button><audio id="apresentacao" preload="none"></audio>
 <a class="btn mail" href="https://wa.me/5551984228067" target="_blank" rel="noopener">WhatsApp (51) 98422-8067</a>
 <a class="btn mail" href="mailto:masilva.arcs@gmail.com">masilva.arcs@gmail.com</a>
-<a class="btn sites" href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener">Sites Que Vendem — clientes e preços</a></nav>
+<a class="btn sites" href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener">Sites Que Vendem — conheça clientes e preços</a></nav>
 <p class="meta">LinkedIn <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener">marcosprogramador</a> · GitHub <a href="https://github.com/masilvaarcs" target="_blank" rel="noopener">masilvaarcs</a></p>
 </div></header>
 <main class="wrap">
 <section class="stats"><div class="glass stat unroll"><b>29</b><span>anos de experiência</span></div><div class="glass stat unroll"><b>8</b><span>projetos em destaque</span></div><div class="glass stat unroll"><b>.NET</b><span>C# · Angular · bancos</span></div></section>
 <section id="projetos"><h2 class="scramble-io unroll" data-text="Projetos em destaque">Projetos em destaque</h2><div class="grid" id="cards"></div></section>
-<section><h2 class="scramble-io unroll" data-text="Skills">Skills</h2><div class="skills">
-<div class="glass unroll"><h3>Backend</h3><ul class="tags"><li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>APIs REST</li><li>RabbitMQ</li></ul></div>
-<div class="glass unroll"><h3>Frontend</h3><ul class="tags"><li>Angular</li><li>TypeScript</li><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul></div>
+<section><h2 class="scramble-io unroll" data-text="Competências">Competências</h2><div class="skills">
+<div class="glass unroll"><h3>Back-end</h3><ul class="tags"><li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>APIs REST</li><li>RabbitMQ</li></ul></div>
+<div class="glass unroll"><h3>Front-end</h3><ul class="tags"><li>Angular</li><li>TypeScript</li><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul></div>
 <div class="glass unroll"><h3>Bancos de dados</h3><ul class="tags"><li>SQL Server</li><li>PostgreSQL</li><li>Oracle</li><li>MongoDB</li><li>PL/SQL</li></ul></div>
-<div class="glass unroll"><h3>Python · apoio diário</h3><p style="color:#cbd5e1;font-size:.97rem;margin-top:8px">Desde a época da Brazpine, básico a intermediário: scripts, automação, dashboards, análise de logs e microsserviço/serviço à parte apoiando o projeto principal.</p><ul class="tags"><li>Scripts</li><li>Automação</li><li>Dashboards</li><li>Logs</li><li>FastAPI</li></ul></div>
-<div class="glass unroll"><h3>Estudando</h3><p style="color:#cbd5e1;font-size:.97rem;margin-top:8px">Go: curso básico feito, entusiasta e estudando — ainda sem projeto em prática, sem inflar.</p><ul class="tags"><li>Go · estudando</li></ul></div>
-<div class="glass unroll"><h3>Qualidade &amp; entrega</h3><ul class="tags"><li>TDD</li><li>Docker</li><li>CI/CD</li><li>Azure</li><li>Cloudflare</li><li>Git</li></ul></div>
+<div class="glass unroll"><h3>Python · apoio diário</h3><p style="color:#cbd5e1;font-size:.97rem;margin-top:8px">Utilizo Python desde o período na Brazpine, em nível básico a intermediário, como apoio aos projetos principais: scripts, automação, dashboards, análise de logs e serviços complementares.</p><ul class="tags"><li>Scripts</li><li>Automação</li><li>Dashboards</li><li>Logs</li><li>FastAPI</li></ul></div>
+<div class="glass unroll"><h3>Estudando</h3><p style="color:#cbd5e1;font-size:.97rem;margin-top:8px">Go em fase de estudo, após a conclusão de um curso básico. Ainda sem experiência prática em projetos.</p><ul class="tags"><li>Go · estudando</li></ul></div>
+<div class="glass unroll"><h3>Qualidade e entrega</h3><ul class="tags"><li>TDD</li><li>Docker</li><li>CI/CD</li><li>Azure</li><li>Cloudflare</li><li>Git</li></ul></div>
 </div></section>
-<section><h2 class="scramble-io unroll" data-text="Contato">Contato</h2><div class="contact-panel unroll"><p class="sub">Disponibilidade imediata — chama no WhatsApp ou manda e-mail, respondo rápido.</p><div class="contact">
+<section><h2 class="scramble-io unroll" data-text="Contato">Contato</h2><div class="contact-panel unroll"><p class="sub">Disponibilidade imediata. Entre em contato pelo WhatsApp ou por e-mail; respondo com agilidade.</p><div class="contact">
 <a href="https://wa.me/5551984228067" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4.6L3 21l4.5-1.3A9 9 0 0 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2-2.8 1.8C10.5 15.6 8.4 13.5 7.7 8.8 7.5 7.3 8 6.3 9.5 6l1 2.5z"/></svg></span><span><b>WhatsApp</b><span>(51) 98422-8067</span></span></a>
 <a href="mailto:masilva.arcs@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>E-mail</b><span>masilva.arcs@gmail.com</span></span></a>
 <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.1M12 16v-5m0 2.5c.6-1.4 4-1.8 4 1V16"/></svg></span><span><b>LinkedIn</b><span>marcosprogramador</span></span></a>
 <a href="https://github.com/masilvaarcs" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-6-2.5M12 3a9 9 0 0 0-2.8 17.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V20c0 .3.2.6.7.5A9 9 0 0 0 12 3z"/></svg></span><span><b>GitHub</b><span>masilvaarcs</span></span></a>
 <a href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span><b>Sites Que Vendem</b><span>clientes e preços</span></span></a>
 </div></div></section></main>
-<footer>Marcos Santos da Silva · Gravataí/RS · Portfólio v3.0 — prévia local, não publicada</footer>
+<footer>Marcos Santos da Silva · Desenvolvedor Full Stack · Gravataí/RS</footer>
 <script>
 const projects=[
-["service-health-dashboard","Monitor de saúde em tempo real para APIs públicas brasileiras. Blazor Server .NET 10 + SignalR + SQLite.","C#"],
-["smart-menu-saas","Cardápios digitais com QR Code. Blazor WASM .NET 10 + Minimal APIs + SQLite + JWT.","C#"],
-["job-classifier-dotnet","Serviço gRPC em .NET (ASP.NET Core) — Job Classifier.","C#"],
-["congregation-meeting-scheduler","Programação de reuniões congregacionais — FastAPI + Vue 3 + MongoDB + Docker, exportação Excel/PDF.","Python"],
-["stack-radar","PDF → PyMuPDF → RabbitMQ → WebSocket → interface ao vivo. FastAPI + Docker.","HTML"],
-["smart-gallery-maui","Cliente .NET MAUI 10 para Smart Gallery AWS: galeria, upload com tags de IA e dashboard.","C#"],
-["banana-auth-api","Autenticação e emissão de tokens JWT — Room Booking System.","C#"],
-["mural-digital-maui","Gerador de mural on-line para WhatsApp — .NET MAUI.","C#"]];
+["service-health-dashboard","Monitoramento em tempo real da saúde de APIs públicas brasileiras, com Blazor Server em .NET 10, SignalR e SQLite.","C#"],
+["smart-menu-saas","Plataforma de cardápios digitais com QR Code, desenvolvida com Blazor WebAssembly em .NET 10, Minimal APIs, SQLite e JWT.","C#"],
+["job-classifier-dotnet","Serviço gRPC em ASP.NET Core para classificação de vagas.","C#"],
+["congregation-meeting-scheduler","Sistema de programação de reuniões congregacionais, com FastAPI, Vue 3, MongoDB e Docker, incluindo exportação para Excel e PDF.","Python"],
+["stack-radar","Processamento de arquivos PDF com PyMuPDF, RabbitMQ e WebSocket, com interface em tempo real. FastAPI e Docker.","HTML"],
+["smart-gallery-maui","Aplicativo em .NET MAUI 10 para a Smart Gallery AWS, com galeria, envio de imagens com tags geradas por IA e painel de controle.","C#"],
+["banana-auth-api","API de autenticação e emissão de tokens JWT para sistema de reserva de salas.","C#"],
+["mural-digital-maui","Gerador de mural digital para WhatsApp, desenvolvido em .NET MAUI.","C#"]];
 document.getElementById('cards').innerHTML=projects.map((p,i)=>`<article class="glass card tilt unroll"><span class="tape" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span><span class="num" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="lang">${p[2]}</span><h3>${p[0]}</h3><p>${p[1]}</p><a href="https://github.com/masilvaarcs/${p[0]}" target="_blank" rel="noopener">Abrir no GitHub →</a></article>`).join('');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.12});
@@ -309,7 +326,7 @@ btn.addEventListener('click',()=>{
  btn.innerHTML=on?'&lt;/&gt; Ver normal':'&lt;/&gt; Ver em código';
  if(!on){restore();return}
  swap(document.querySelector('h1'),esc("const marcos = new Desenvolvedor({\n  nome: 'Marcos Santos da Silva',\n  desde: 1997, anos: 29\n});"));
- swap(document.querySelector('.role'),esc("marcos.stack = ['.NET/C#','Angular','bancos'];\nmarcos.apoio = 'Python'; // scripts/automação/logs\nmarcos.estudando = 'Go'; // curso básico, sem prática ainda"));
+ swap(document.querySelector('.role'),esc("marcos.stack = ['.NET/C#','Angular','bancos'];\nmarcos.apoio = 'Python'; // scripts/automação/logs\nmarcos.estudando = 'Go'; // curso básico concluído; estudos em andamento"));
  swap(document.querySelector('.lead'),esc("if (precisaDeDev) {\n  marcos.contratar(); // disponibilidade imediata\n} // Gravataí/RS · remoto p/ todo o Brasil"));
  document.querySelectorAll('.badges span').forEach((el,i)=>swap(el,esc(`stack[${i}] = '${el.dataset.text}';`)));
  document.querySelectorAll('#cards .card').forEach((el,i)=>{const p=projects[i];swap(el,`<pre>${esc(`projeto[${i}] = {\n  nome: '${p[0]}',\n  lang: '${p[2]}',\n  repo: 'github.com/masilvaarcs/${p[0]}'\n};`)}</pre>`)});
