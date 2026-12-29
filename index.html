@@ -39,7 +39,7 @@
     "email": "mailto:masilva.arcs@gmail.com",
     "telephone": "+55-51-98422-8067",
     "address": { "@type": "PostalAddress", "addressLocality": "Gravataí", "addressRegion": "RS", "addressCountry": "BR" },
-    "knowsAbout": [".NET", "C#", "ASP.NET Core", "Angular", "TypeScript", "React", "SQL Server", "PostgreSQL", "Oracle", "MongoDB", "Docker", "Azure", "RabbitMQ", "TDD"],
+    "knowsAbout": [".NET", "C#", "ASP.NET Core", "Angular", "TypeScript", "React", "SQL Server", "PostgreSQL", "Oracle", "MongoDB", "Docker", "Azure", "RabbitMQ", "TDD", "Python"],
     "sameAs": [
       "https://github.com/masilvaarcs",
       "https://www.linkedin.com/in/marcosprogramador/",
@@ -49,111 +49,229 @@
 }
 </script>
 <style>
-:root{--bg:#0b1c33;--bg2:#0f2a4a;--card:#ffffff;--ink:#16233a;--muted:#44546e;--accent:#0b6e4f;--accent2:#1a4b8c;--line:#d9e2ef;--radius:16px}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:#eef3f9}
-a{color:var(--accent2)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.hero{background:linear-gradient(150deg,var(--bg),var(--bg2) 60%,#17457c);color:#fff;padding:56px 0 48px}
-.eyebrow{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#9fd8c3;font-weight:700}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:10px 0 6px}
-.role{font-size:clamp(1.05rem,3vw,1.35rem);color:#d7e6f7;font-weight:600}
-.lead{max-width:720px;margin-top:16px;color:#e8f1fb;font-size:1.05rem}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;border:2px solid transparent}
-.btn-whats{background:#25d366;color:#06351c}
-.btn-mail{background:#fff;color:var(--bg2)}
-.btn-sites{background:transparent;color:#fff;border-color:#9fd8c3}
-.btn:focus-visible,a:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
-.meta{margin-top:18px;color:#c9dcf2;font-size:.95rem}
-main{padding:36px 0 8px}
-section{margin-bottom:40px}
-h2{font-size:1.7rem;color:var(--bg2);margin-bottom:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
-.stat b{display:block;font-size:2.1rem;color:var(--accent2);line-height:1.1}
-.stat span{color:var(--muted);font-size:.92rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px}
-.card h3{font-size:1.05rem;color:var(--bg2);word-break:break-word}
-.card p{color:var(--muted);font-size:.96rem;flex:1}
-.card .lang{font-size:.85rem;font-weight:700;color:var(--accent)}
-.card a{font-weight:700;text-decoration:none}
-.card a:hover{text-decoration:underline}
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#050914;color:#eaf2ff;font-size:17px;line-height:1.65;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;opacity:.85}
+.glow{position:fixed;width:55vw;height:55vw;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+.g1{background:#0b3b8f55;top:-20vw;right:-15vw}.g2{background:#00c89633;bottom:-25vw;left:-15vw}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:auto;padding:0 20px}
+header{min-height:92svh;display:flex;align-items:center;padding:64px 0}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#5eead4;font-weight:800;font-size:.82rem}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.02;margin:14px 0;background:linear-gradient(90deg,#fff,#93c5fd 55%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:700;color:#dbeafe}
+.lead{max-width:720px;color:#cbd5e1;margin-top:18px;font-size:1.08rem}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.badges span{border:1px solid #38bdf866;background:#0f244766;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.92rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent}
+.whats{background:#25d366;color:#06351c}.mail{background:#fff;color:#0b1c33}.sites{color:#fff;border-color:#5eead4;background:#0f244766}
+a:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.meta{margin-top:20px;color:#94a3b8}.meta a{color:#5eead4}
+main{padding:20px 0 10px}section{margin:54px 0}h2{font-size:2rem;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.glass{background:linear-gradient(145deg,#ffffff14,#ffffff08);border:1px solid #ffffff22;border-radius:20px;backdrop-filter:blur(10px);padding:24px;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s}
+.glass:hover{border-color:#5eead488}
+.stat{text-align:center}.stat b{display:block;font-size:2.6rem;color:#5eead4}.stat span{color:#cbd5e1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:18px;perspective:900px}
+.card h3{color:#93c5fd;word-break:break-word}.card p{color:#cbd5e1;font-size:.97rem;margin:8px 0}
+.lang{color:#5eead4;font-weight:800;font-size:.88rem}.card a{color:#fff;font-weight:800}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.skill-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.skill-box h3{color:var(--bg2);margin-bottom:10px;font-size:1.05rem}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.tags li{background:#e3edf9;color:var(--bg2);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:12px}.tags li{background:#1e3a5f;border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:650}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.contact a{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink)}
-.contact a b{display:block;color:var(--bg2);margin-bottom:2px}
-.contact a span{color:var(--muted);font-size:.93rem;word-break:break-word}
-footer{padding:26px 0 40px;color:var(--muted);font-size:.92rem;text-align:center}
-@media(max-width:640px){body{font-size:16px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:14px 6px}.stat b{font-size:1.6rem}.btn{width:100%;justify-content:center}header.hero{padding:40px 0 36px}}
-</style>
-</head>
-<body>
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Portfólio · Gravataí/RS · todo o Brasil (remoto)</p>
-    <h1>Marcos Santos da Silva</h1>
-    <p class="role">Desenvolvedor Full Stack — 29 anos de experiência</p>
-    <p class="lead">Programo desde 1997. Forte em .NET/C#, Angular e bancos de dados, com anos de sistemas críticos de RH/DP e ERP. Hoje também faço sites para pequenos negócios na Sites Que Vendem, desde abril de 2026. Disponível para oportunidades, com disponibilidade imediata.</p>
-    <nav class="cta-row" aria-label="Contato rápido">
-      <a class="btn btn-whats" href="https://wa.me/5551984228067" target="_blank" rel="noopener">WhatsApp (51) 98422-8067</a>
-      <a class="btn btn-mail" href="mailto:masilva.arcs@gmail.com">masilva.arcs@gmail.com</a>
-      <a class="btn btn-sites" href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener">Sites Que Vendem — clientes e preços</a>
-    </nav>
-    <p class="meta">LinkedIn: <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener" style="color:#9fd8c3">linkedin.com/in/marcosprogramador</a> · GitHub: <a href="https://github.com/masilvaarcs" target="_blank" rel="noopener" style="color:#9fd8c3">github.com/masilvaarcs</a></p>
-  </div>
-</header>
+.contact a{color:#eaf2ff;text-decoration:none}.contact b{display:block;color:#5eead4}.contact span{color:#cbd5e1;word-break:break-word}
+footer{position:relative;z-index:1;text-align:center;color:#94a3b8;padding:30px 20px 46px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.reveal.on{opacity:1;transform:none}
+@media(max-width:640px){body{font-size:16px}header{min-height:auto;padding:48px 0 30px}.btn{width:100%;text-align:center}.stats{gap:8px}.stat{padding:16px 6px}.stat b{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* Cards folha de papel levantada: papel claro sobre fundo escuro, bordas curvadas e sombra suave atrás (CSS puro) */
+.card{position:relative;z-index:0;transform-style:flat;isolation:isolate;background:linear-gradient(225deg,transparent 0 26px,#d8d2bd 27px,#f7f3e4 34px),linear-gradient(160deg,#fffef8,#f4f1e6 70%,#ece7d8);color:#1c2733;border:1px solid #ffffff;border-radius:6px 22px 6px 22px;backdrop-filter:none;box-shadow:0 1px 2px #0009,0 10px 18px -8px #000b,0 26px 34px -18px #000d;transition:transform .25s ease,box-shadow .25s}
+.grid .card:nth-child(odd){rotate:-.35deg}.grid .card:nth-child(even){rotate:.35deg}
+.card:hover{rotate:0deg;box-shadow:0 2px 3px #0009,0 18px 26px -10px #000c,0 36px 44px -20px #000e;border-color:#fff}
+.card h3{color:#0b4f8a}.card p{color:#3d4a59}.card .lang{color:#047857}.card a{color:#0b4f8a}
+/* Contato elegante: painel com moldura em degradê e ícones SVG leves */
+.contact-panel{padding:26px;border-radius:26px;background:linear-gradient(150deg,#ffffff16,#ffffff07);border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff2a,0 22px 44px -22px #000d;backdrop-filter:blur(12px)}
+.contact-panel .sub{color:#cbd5e1;margin:-8px 0 18px}
+.contact a{display:flex;align-items:center;gap:14px;background:#0a1830b8;border:1px solid #38bdf84d;border-radius:18px;padding:16px 18px;transition:transform .2s,border-color .2s,background .2s}
+.contact a:hover{transform:translateY(-3px);border-color:#5eead4;background:#0f2447}
+.contact .ico{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#5eead4,#38bdf8);color:#04263b}
+.contact .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.contact b{color:#fff}.contact span{color:#a8bdd6;font-size:.92rem}
+.scramble,.scramble-io{font-variant-numeric:tabular-nums}
+.role.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#5eead4;font-size:clamp(.92rem,2.6vw,1.18rem);font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;min-height:2.6em}
+
+#codeToggle{position:fixed;top:14px;right:14px;z-index:50;padding:10px 16px;border-radius:999px;border:1px solid #5eead4;background:#0a1830e6;color:#5eead4;font:700 .92rem ui-monospace,Menlo,Consolas,monospace;cursor:pointer;box-shadow:0 10px 24px -10px #000}
+#codeToggle:hover{background:#0f2447}
+body.code-mode h1,body.code-mode .role,body.code-mode .lead,body.code-mode .eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace}
+body.code-mode h1{font-size:clamp(1.3rem,4.5vw,2.4rem);background:none;color:#5eead4;-webkit-text-fill-color:#5eead4;white-space:pre-wrap;overflow-wrap:anywhere}
+body.code-mode .lead,body.code-mode .role{color:#a5f3d0;white-space:pre-wrap;overflow-wrap:anywhere}
+body.code-mode .badges span{font-family:ui-monospace,Menlo,Consolas,monospace;color:#fbbf24}
+body.code-mode .card{background:#0a1830;color:#a5f3d0;border-color:#38bdf866;border-radius:14px;rotate:0deg}
+body.code-mode .card pre,body.code-mode .contact pre{font:650 .88rem/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+body.code-mode .contact{grid-template-columns:1fr}
+body.code-mode .contact-panel{background:#071224}
+
+/* Rolo desenrolando: --u (0=enrolado,1=aberto) vem da rolagem; descer desenrola, subir enrola de volta */
+.unroll{--u:1;transform-origin:50% 0;transform:perspective(950px) rotateX(calc((1 - var(--u))*-64deg));clip-path:inset(0 0 calc((1 - var(--u))*58%) 0 round 16px);opacity:calc(.3 + var(--u)*.7)}
+.unroll{position:relative}
+.unroll::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc((1 - var(--u))*30px);pointer-events:none;background:linear-gradient(180deg,transparent,#00000055 55%,#ffffff38 82%,#00000088);border-radius:0 0 16px 16px}
+h2.unroll::after{display:none}
+.card.unroll{transition:box-shadow .25s}
+@media(prefers-reduced-motion:reduce){.unroll{transform:none!important;clip-path:none!important;opacity:1!important}.unroll::after{display:none}}
+@media(max-width:640px){#codeToggle{top:10px;right:10px;padding:8px 12px;font-size:.85rem}}
+</style></head><body>
+<button id="codeToggle" aria-pressed="false" title="Alternar trechos da página para código">&lt;/&gt; Ver em código</button>
+<canvas id="bg" aria-hidden="true"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+<header><div class="wrap">
+<p class="eyebrow">Portfólio v3.0 · prévia · Gravataí/RS · remoto para todo o Brasil</p>
+<h1 aria-label="Marcos Santos da Silva"><span class="scramble" data-text="Marcos Santos">Marcos Santos</span><br><span class="scramble" data-text="da Silva">da Silva</span></h1>
+<p class="role scramble" data-text="Desenvolvedor Full Stack — 29 anos de experiência">Desenvolvedor Full Stack — 29 anos de experiência</p>
+<p class="lead">Programo desde 1997. Forte em .NET/C#, Angular e bancos de dados, com anos de sistemas críticos de RH/DP e ERP. Python entra no meu dia a dia desde a época da Brazpine, como apoio aos projetos principais: scripts, automação, dashboards, análise de logs e serviços à parte. Hoje também faço sites para pequenos negócios na Sites Que Vendem, desde abril de 2026. Disponibilidade imediata.</p>
+<div class="badges"><span class="scramble" data-text=".NET / C#">.NET / C#</span><span class="scramble" data-text="Angular">Angular</span><span class="scramble" data-text="SQL Server">SQL Server</span><span class="scramble" data-text="PostgreSQL">PostgreSQL</span><span class="scramble" data-text="Docker">Docker</span><span class="scramble" data-text="Azure">Azure</span><span class="scramble" data-text="Python · apoio">Python · apoio</span></div>
+<nav class="cta" aria-label="Contato rápido">
+<a class="btn whats" href="#" id="cvBtn">⬇ Baixar currículo (PDF)</a>
+<button class="btn mail" id="audioBtn" aria-pressed="false">▶ Ouvir apresentação</button><audio id="apresentacao" preload="none"></audio>
+<a class="btn mail" href="https://wa.me/5551984228067" target="_blank" rel="noopener">WhatsApp (51) 98422-8067</a>
+<a class="btn mail" href="mailto:masilva.arcs@gmail.com">masilva.arcs@gmail.com</a>
+<a class="btn sites" href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener">Sites Que Vendem — clientes e preços</a></nav>
+<p class="meta">LinkedIn <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener">marcosprogramador</a> · GitHub <a href="https://github.com/masilvaarcs" target="_blank" rel="noopener">masilvaarcs</a></p>
+</div></header>
 <main class="wrap">
-  <section aria-label="Resumo">
-    <div class="stats">
-      <div class="stat"><b>29</b><span>anos de experiência</span></div>
-      <div class="stat"><b>8</b><span>projetos em destaque</span></div>
-      <div class="stat"><b>.NET</b><span>C# · Angular · bancos</span></div>
-    </div>
-  </section>
-  <section id="projetos">
-    <h2>Projetos em destaque</h2>
-    <div class="grid">
-      <article class="card"><h3>service-health-dashboard</h3><p>BrApiMonitor — monitor de saúde em tempo real para APIs públicas brasileiras. Blazor Server .NET 10 + SignalR + SQLite.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/service-health-dashboard" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
-      <article class="card"><h3>smart-menu-saas</h3><p>SmartMenu SaaS — plataforma de cardápios digitais com QR Code. Blazor WASM .NET 10 + Minimal APIs + SQLite + JWT.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/smart-menu-saas" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
-      <article class="card"><h3>job-classifier-dotnet</h3><p>Serviço gRPC em .NET (ASP.NET Core) — Job Classifier.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/job-classifier-dotnet" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
-      <article class="card"><h3>congregation-meeting-scheduler</h3><p>Programação mecânica de reuniões congregacionais — FastAPI + Vue.js 3 + MongoDB + Docker, com exportação Excel/PDF formatada.</p><span class="lang">Python</span><a href="https://github.com/masilvaarcs/congregation-meeting-scheduler" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
-      <article class="card"><h3>stack-radar</h3><p>PDF → PyMuPDF → RabbitMQ → WebSocket → interface ao vivo. FastAPI + pika + Docker.</p><span class="lang">HTML</span><a href="https://github.com/masilvaarcs/stack-radar" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
-      <article class="card"><h3>smart-gallery-maui</h3><p>Cliente multiplataforma .NET MAUI 10 para Smart Gallery AWS: galeria, upload com tags de IA e dashboard em 4 plataformas. MVVM + CommunityToolkit.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/smart-gallery-maui" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
-      <article class="card"><h3>banana-auth-api</h3><p>Serviço de autenticação e emissão de tokens JWT — Banana Ltda. Room Booking System.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/banana-auth-api" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
-      <article class="card"><h3>mural-digital-maui</h3><p>Gerador de mural on-line para WhatsApp — .NET MAUI.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/mural-digital-maui" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
-    </div>
-  </section>
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div class="skill-box"><h3>Backend</h3><ul class="tags"><li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>APIs REST</li><li>RabbitMQ</li><li>Python</li></ul></div>
-      <div class="skill-box"><h3>Frontend</h3><ul class="tags"><li>Angular</li><li>TypeScript</li><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul></div>
-      <div class="skill-box"><h3>Bancos de dados</h3><ul class="tags"><li>SQL Server</li><li>PostgreSQL</li><li>Oracle</li><li>MongoDB</li><li>PL/SQL</li></ul></div>
-      <div class="skill-box"><h3>Qualidade &amp; entrega</h3><ul class="tags"><li>TDD</li><li>Docker</li><li>CI/CD</li><li>Azure</li><li>Cloudflare</li><li>Git</li></ul></div>
-    </div>
-    <p style="margin-top:16px"><a href="perfil-tecnico.html"><b>Ver perfil técnico completo →</b></a></p>
-  </section>
-  <section id="contato">
-    <h2>Contato</h2>
-    <div class="contact">
-      <a href="https://wa.me/5551984228067" target="_blank" rel="noopener"><b>WhatsApp</b><span>(51) 98422-8067</span></a>
-      <a href="mailto:masilva.arcs@gmail.com"><b>E-mail</b><span>masilva.arcs@gmail.com</span></a>
-      <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener"><b>LinkedIn</b><span>marcosprogramador</span></a>
-      <a href="https://github.com/masilvaarcs" target="_blank" rel="noopener"><b>GitHub</b><span>masilvaarcs</span></a>
-      <a href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener"><b>Sites Que Vendem</b><span>clientes e preços</span></a>
-    </div>
-  </section>
-</main>
-<footer class="wrap">
-  <p>Marcos Santos da Silva · Gravataí/RS · Portfólio v2.0</p>
-  <p>“O melhor código é aquele que resolve problemas reais e é fácil de entender.” — Marcos</p>
-</footer>
-</body>
-</html>
+<section class="stats"><div class="glass stat unroll"><b>29</b><span>anos de experiência</span></div><div class="glass stat unroll"><b>8</b><span>projetos em destaque</span></div><div class="glass stat unroll"><b>.NET</b><span>C# · Angular · bancos</span></div></section>
+<section id="projetos"><h2 class="scramble-io unroll" data-text="Projetos em destaque">Projetos em destaque</h2><div class="grid" id="cards"></div></section>
+<section><h2 class="scramble-io unroll" data-text="Skills">Skills</h2><div class="skills">
+<div class="glass unroll"><h3>Backend</h3><ul class="tags"><li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>APIs REST</li><li>RabbitMQ</li></ul></div>
+<div class="glass unroll"><h3>Frontend</h3><ul class="tags"><li>Angular</li><li>TypeScript</li><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul></div>
+<div class="glass unroll"><h3>Bancos de dados</h3><ul class="tags"><li>SQL Server</li><li>PostgreSQL</li><li>Oracle</li><li>MongoDB</li><li>PL/SQL</li></ul></div>
+<div class="glass unroll"><h3>Python · apoio diário</h3><p style="color:#cbd5e1;font-size:.97rem;margin-top:8px">Desde a época da Brazpine, básico a intermediário: scripts, automação, dashboards, análise de logs e microsserviço/serviço à parte apoiando o projeto principal.</p><ul class="tags"><li>Scripts</li><li>Automação</li><li>Dashboards</li><li>Logs</li><li>FastAPI</li></ul></div>
+<div class="glass unroll"><h3>Estudando</h3><p style="color:#cbd5e1;font-size:.97rem;margin-top:8px">Go: curso básico feito, entusiasta e estudando — ainda sem projeto em prática, sem inflar.</p><ul class="tags"><li>Go · estudando</li></ul></div>
+<div class="glass unroll"><h3>Qualidade &amp; entrega</h3><ul class="tags"><li>TDD</li><li>Docker</li><li>CI/CD</li><li>Azure</li><li>Cloudflare</li><li>Git</li></ul></div>
+</div></section>
+<section><h2 class="scramble-io unroll" data-text="Contato">Contato</h2><div class="contact-panel unroll"><p class="sub">Disponibilidade imediata — chama no WhatsApp ou manda e-mail, respondo rápido.</p><div class="contact">
+<a href="https://wa.me/5551984228067" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4.6L3 21l4.5-1.3A9 9 0 0 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2-2.8 1.8C10.5 15.6 8.4 13.5 7.7 8.8 7.5 7.3 8 6.3 9.5 6l1 2.5z"/></svg></span><span><b>WhatsApp</b><span>(51) 98422-8067</span></span></a>
+<a href="mailto:masilva.arcs@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>E-mail</b><span>masilva.arcs@gmail.com</span></span></a>
+<a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.1M12 16v-5m0 2.5c.6-1.4 4-1.8 4 1V16"/></svg></span><span><b>LinkedIn</b><span>marcosprogramador</span></span></a>
+<a href="https://github.com/masilvaarcs" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-6-2.5M12 3a9 9 0 0 0-2.8 17.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V20c0 .3.2.6.7.5A9 9 0 0 0 12 3z"/></svg></span><span><b>GitHub</b><span>masilvaarcs</span></span></a>
+<a href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span><b>Sites Que Vendem</b><span>clientes e preços</span></span></a>
+</div></div></section></main>
+<footer>Marcos Santos da Silva · Gravataí/RS · Portfólio v3.0 — prévia local, não publicada</footer>
+<script>
+const projects=[
+["service-health-dashboard","Monitor de saúde em tempo real para APIs públicas brasileiras. Blazor Server .NET 10 + SignalR + SQLite.","C#"],
+["smart-menu-saas","Cardápios digitais com QR Code. Blazor WASM .NET 10 + Minimal APIs + SQLite + JWT.","C#"],
+["job-classifier-dotnet","Serviço gRPC em .NET (ASP.NET Core) — Job Classifier.","C#"],
+["congregation-meeting-scheduler","Programação de reuniões congregacionais — FastAPI + Vue 3 + MongoDB + Docker, exportação Excel/PDF.","Python"],
+["stack-radar","PDF → PyMuPDF → RabbitMQ → WebSocket → interface ao vivo. FastAPI + Docker.","HTML"],
+["smart-gallery-maui","Cliente .NET MAUI 10 para Smart Gallery AWS: galeria, upload com tags de IA e dashboard.","C#"],
+["banana-auth-api","Autenticação e emissão de tokens JWT — Room Booking System.","C#"],
+["mural-digital-maui","Gerador de mural on-line para WhatsApp — .NET MAUI.","C#"]];
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="glass card tilt unroll"><h3>${p[0]}</h3><p>${p[1]}</p><span class="lang">${p[2]}</span><br><a href="https://github.com/masilvaarcs/${p[0]}" target="_blank" rel="noopener">Abrir no GitHub →</a></article>`).join('');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(!reduced&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.tilt').forEach(c=>{
+c.addEventListener('mousemove',e=>{if(parseFloat(c.dataset.u||1)<.98)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});
+c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Efeito scramble/decode: letras "desembrulhando" — caracteres aleatórios resolvendo letra a letra, uma vez.
+const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&@$<>/\\|{}[]*+=';
+function scramble(el,dur=900,delay=0){
+  const final=el.dataset.text||el.textContent;
+  if(reduced){el.textContent=final;return}
+  el.setAttribute('aria-label',final);
+  const start=performance.now()+delay;
+  function frame(now){
+    if(now<start){requestAnimationFrame(frame);return}
+    const t=Math.min(1,(now-start)/dur);
+    const settled=Math.floor(t*final.length);
+    let out='';
+    for(let i=0;i<final.length;i++){
+      const ch=final[i];
+      if(i<settled||ch===' '||ch==='—'||ch==='·')out+=ch;
+      else out+=GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
+    }
+    el.textContent=out;
+    if(t<1)requestAnimationFrame(frame);else el.textContent=final;
+  }
+  requestAnimationFrame(frame);
+}
+// Nome primeiro, depois cargo, depois badges em cascata — só ao carregar, uma vez.
+document.querySelectorAll('h1 .scramble').forEach((el,i)=>scramble(el,1100,i*350));
+scramble(document.querySelector('.role.scramble'),1000,650);
+document.querySelectorAll('.badges .scramble').forEach((el,i)=>scramble(el,650,1000+i*130));
+// De vez em quando o cargo vira código de verdade por ~2s e volta com decode. Diversão breve, sem atrapalhar a leitura.
+function scrambleTo(el,text,dur=700){
+  if(reduced){el.textContent=text;return}
+  const start=performance.now();
+  (function frame(now){
+    const t=Math.min(1,(now-start)/dur),settled=Math.floor(t*text.length);let out='';
+    for(let i=0;i<text.length;i++){const ch=text[i];out+=(i<settled||ch===' ')?ch:GLYPHS[Math.floor(Math.random()*GLYPHS.length)]}
+    el.textContent=out;
+    if(t<1)requestAnimationFrame(frame);else el.textContent=text;
+  })(performance.now());
+}
+const SNIPPETS=[
+"const marcos = { stack: ['.NET','Angular'], anos: 29 };",
+"function contratar() { return 'Marcos'; }",
+"type Dev = { csharp: 10; cafe: true }; // TypeScript",
+"await marcos.entregar({ qualidade: 'testada' });"];
+if(!reduced){
+  const roleEl=document.querySelector('.role.scramble'),roleText=roleEl.dataset.text;let si=0,busy=false;
+  const codeMoment=()=>{
+    if(busy||document.hidden||document.body.classList.contains('code-mode'))return;busy=true;
+    roleEl.classList.add('code');roleEl.setAttribute('aria-hidden','true');
+    scrambleTo(roleEl,SNIPPETS[si++%SNIPPETS.length],700);
+    setTimeout(()=>{roleEl.classList.remove('code');roleEl.removeAttribute('aria-hidden');scrambleTo(roleEl,roleText,900);setTimeout(()=>busy=false,950)},2900);
+  };
+  setTimeout(codeMoment,8000);          // primeira aparição, pra ele ver logo
+  setInterval(codeMoment,14000);        // depois, a cada ~14s
+}
+
+// Rolo desenrolando conforme rola: progresso pela posição na tela (descer abre, subir enrola).
+if(!reduced){
+  const rolls=[...document.querySelectorAll('.unroll')];let ticking=false;
+  const update=()=>{ticking=false;const vh=innerHeight;
+    for(const el of rolls){const r=el.getBoundingClientRect();
+      let u=(vh*.94-r.top)/(vh*.42);u=Math.max(0,Math.min(1,u));u=u*u*(3-2*u);
+      el.style.setProperty('--u',u.toFixed(3));el.dataset.u=u.toFixed(2)}};
+  const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);update();
+}
+// Títulos de seção: desembrulham uma vez ao entrar na tela.
+const ioScr=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target,800);ioScr.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.scramble-io').forEach(el=>ioScr.observe(el));
+
+
+// Botão </> Ver em código: trechos viram JS/HTML divertido e voltam ao normal.
+(function(){
+const btn=document.getElementById('codeToggle');let on=false;const saved=new Map();
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function swap(el,code){if(!saved.has(el))saved.set(el,el.innerHTML);el.innerHTML=code}
+function restore(){saved.forEach((html,el)=>el.innerHTML=html);saved.clear()}
+btn.addEventListener('click',()=>{
+ on=!on;document.body.classList.toggle('code-mode',on);btn.setAttribute('aria-pressed',on);
+ btn.innerHTML=on?'&lt;/&gt; Ver normal':'&lt;/&gt; Ver em código';
+ if(!on){restore();return}
+ swap(document.querySelector('h1'),esc("const marcos = new Desenvolvedor({\n  nome: 'Marcos Santos da Silva',\n  desde: 1997, anos: 29\n});"));
+ swap(document.querySelector('.role'),esc("marcos.stack = ['.NET/C#','Angular','bancos'];\nmarcos.apoio = 'Python'; // scripts/automação/logs\nmarcos.estudando = 'Go'; // curso básico, sem prática ainda"));
+ swap(document.querySelector('.lead'),esc("if (precisaDeDev) {\n  marcos.contratar(); // disponibilidade imediata\n} // Gravataí/RS · remoto p/ todo o Brasil"));
+ document.querySelectorAll('.badges span').forEach((el,i)=>swap(el,esc(`stack[${i}] = '${el.dataset.text}';`)));
+ document.querySelectorAll('#cards .card').forEach((el,i)=>{const p=projects[i];swap(el,`<pre>${esc(`projeto[${i}] = {\n  nome: '${p[0]}',\n  lang: '${p[2]}',\n  repo: 'github.com/masilvaarcs/${p[0]}'\n};`)}</pre>`)});
+ swap(document.querySelector('.contact'),`<pre>${esc("const contato = {\n  whatsapp: '(51) 98422-8067',\n  email: 'masilva.arcs@gmail.com',\n  linkedin: 'marcosprogramador',\n  github: 'masilvaarcs'\n};\nawait contato.chamar(); // respondo rápido")}</pre>`);
+});
+})();
+
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');let W,H,pts=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.min(70,Math.floor(W*H/22000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+size();addEventListener('resize',size);
+function draw(){ctx.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.fillStyle='#5eead4aa';ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fill()}
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=(a.x-b.x)**2+(a.y-b.y)**2;if(d<15000){ctx.strokeStyle=`rgba(56,189,248,${.22*(1-d/15000)})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+if(!reduced)requestAnimationFrame(draw)}
+draw();
+// Áudio opcional: só baixa/toca ao clicar, sem autoplay.
+const ab=document.getElementById('audioBtn'),au=document.getElementById('apresentacao');
+ab.onclick=async()=>{if(au.paused){if(!au.src){if(!window.APRESENTACAO_MP3_B64)await loadScript('apresentacao-data.js');au.src='data:audio/mpeg;base64,'+window.APRESENTACAO_MP3_B64}au.play();ab.textContent='⏸ Pausar apresentação';ab.setAttribute('aria-pressed','true')}else{au.pause();ab.textContent='▶ Ouvir apresentação';ab.setAttribute('aria-pressed','false')}};
+au.onended=()=>{ab.textContent='▶ Ouvir apresentação';ab.setAttribute('aria-pressed','false')};
+</script><script>
+function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+document.getElementById('cvBtn').addEventListener('click',async e=>{e.preventDefault();if(!window.CURRICULO_PDF_B64)await loadScript('curriculo-data.js');const bin=atob(window.CURRICULO_PDF_B64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));a.download='Marcos_Santos_da_Silva_Desenvolvedor_Full_Stack.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
+</script></body></html>
