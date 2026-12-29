@@ -1,315 +1,159 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcos Silva | Desenvolvedor Full Stack Sênior | 29 anos de experiência</title>
-
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Portfólio de Marcos Santos da Silva — Desenvolvedor Full Stack Sênior com 29 anos de experiência em .NET/C#, Angular, bancos de dados e sistemas críticos. Projetos selecionados e contato completo.">
-    <meta name="keywords" content="Marcos Silva, desenvolvedor full-stack, Python, C#, .NET, React, Angular, Flask, Docker, portfólio, programador, GitHub">
-    <meta name="author" content="Marcos Silva">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://masilvaarcs.github.io/portfolio-hub/">
-
-    <!-- Open Graph / LinkedIn / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://masilvaarcs.github.io/portfolio-hub/">
-    <meta property="og:title" content="Marcos Silva — Desenvolvedor Full-Stack Sênior">
-    <meta property="og:description" content="Desenvolvedor Full Stack Sênior, 29 anos de experiência. Projetos selecionados em .NET/C#, Angular e bancos de dados.">
-    <meta property="og:image" content="https://masilvaarcs.github.io/portfolio-hub/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:site_name" content="Marcos Silva Portfolio">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Marcos Silva — Desenvolvedor Full-Stack Sênior">
-    <meta name="twitter:description" content="Desenvolvedor Full Stack Sênior, 29 anos de experiência, projetos selecionados.">
-    <meta name="twitter:image" content="https://masilvaarcs.github.io/portfolio-hub/og-image.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcos Santos da Silva | Desenvolvedor Full Stack | 29 anos de experiência</title>
+<meta name="description" content="Portfólio de Marcos Santos da Silva — Desenvolvedor Full Stack com 29 anos de experiência em .NET/C#, Angular e bancos de dados. Gravataí/RS, disponível para oportunidades remotas e presenciais na região.">
+<meta name="author" content="Marcos Santos da Silva">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://masilvaarcs.github.io/portfolio-hub/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://masilvaarcs.github.io/portfolio-hub/">
+<meta property="og:title" content="Marcos Santos da Silva — Desenvolvedor Full Stack">
+<meta property="og:description" content="29 anos de experiência em .NET/C#, Angular e bancos de dados. Projetos selecionados e contato direto.">
+<meta property="og:image" content="https://masilvaarcs.github.io/portfolio-hub/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Marcos Santos da Silva — Portfólio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marcos Santos da Silva — Desenvolvedor Full Stack">
+<meta name="twitter:description" content="29 anos de experiência em .NET/C#, Angular e bancos de dados.">
+<meta name="twitter:image" content="https://masilvaarcs.github.io/portfolio-hub/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f2a4a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://masilvaarcs.github.io/portfolio-hub/",
+  "name": "Marcos Santos da Silva — Portfólio",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Marcos Santos da Silva",
+    "jobTitle": "Desenvolvedor Full Stack",
+    "description": "Desenvolvedor Full Stack com 29 anos de experiência em .NET/C#, Angular e bancos de dados.",
+    "email": "mailto:masilva.arcs@gmail.com",
+    "telephone": "+55-51-98422-8067",
+    "address": { "@type": "PostalAddress", "addressLocality": "Gravataí", "addressRegion": "RS", "addressCountry": "BR" },
+    "knowsAbout": [".NET", "C#", "ASP.NET Core", "Angular", "TypeScript", "React", "SQL Server", "PostgreSQL", "Oracle", "MongoDB", "Docker", "Azure", "RabbitMQ", "TDD"],
+    "sameAs": [
+      "https://github.com/masilvaarcs",
+      "https://www.linkedin.com/in/marcosprogramador/",
+      "https://sitesquevendem.pages.dev/"
+    ]
+  }
+}
+</script>
+<style>
+:root{--bg:#0b1c33;--bg2:#0f2a4a;--card:#ffffff;--ink:#16233a;--muted:#44546e;--accent:#0b6e4f;--accent2:#1a4b8c;--line:#d9e2ef;--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:#eef3f9}
+a{color:var(--accent2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(150deg,var(--bg),var(--bg2) 60%,#17457c);color:#fff;padding:56px 0 48px}
+.eyebrow{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#9fd8c3;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:10px 0 6px}
+.role{font-size:clamp(1.05rem,3vw,1.35rem);color:#d7e6f7;font-weight:600}
+.lead{max-width:720px;margin-top:16px;color:#e8f1fb;font-size:1.05rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;border:2px solid transparent}
+.btn-whats{background:#25d366;color:#06351c}
+.btn-mail{background:#fff;color:var(--bg2)}
+.btn-sites{background:transparent;color:#fff;border-color:#9fd8c3}
+.btn:focus-visible,a:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.meta{margin-top:18px;color:#c9dcf2;font-size:.95rem}
+main{padding:36px 0 8px}
+section{margin-bottom:40px}
+h2{font-size:1.7rem;color:var(--bg2);margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
+.stat b{display:block;font-size:2.1rem;color:var(--accent2);line-height:1.1}
+.stat span{color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:1.05rem;color:var(--bg2);word-break:break-word}
+.card p{color:var(--muted);font-size:.96rem;flex:1}
+.card .lang{font-size:.85rem;font-weight:700;color:var(--accent)}
+.card a{font-weight:700;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skill-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.skill-box h3{color:var(--bg2);margin-bottom:10px;font-size:1.05rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.tags li{background:#e3edf9;color:var(--bg2);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.contact a{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink)}
+.contact a b{display:block;color:var(--bg2);margin-bottom:2px}
+.contact a span{color:var(--muted);font-size:.93rem;word-break:break-word}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.92rem;text-align:center}
+@media(max-width:640px){body{font-size:16px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:14px 6px}.stat b{font-size:1.6rem}.btn{width:100%;justify-content:center}header.hero{padding:40px 0 36px}}
+</style>
 </head>
 <body>
-    <!-- NOTEBOOK COVER -->
-    <div id="cover" class="cover">
-        <div class="cover-spine"></div>
-        <div class="cover-front">
-            <div class="cover-elastic"></div>
-            <div class="cover-label">
-                <span class="cover-label-small">portfolio de</span>
-                <h1 class="cover-name">Marcos Silva</h1>
-                <span class="cover-label-role">Desenvolvedor Full Stack Sênior</span>
-                <span class="cover-label-role">29 anos de experiência</span>
-                <span class="cover-label-role">Sites Que Vendem · disponível para oportunidades</span>
-            </div>
-            <div class="cover-sticker">
-                <i class="fas fa-code"></i>
-            </div>
-            <div class="cover-sticker sticker-2">
-                <i class="fab fa-python"></i>
-            </div>
-            <div class="cover-sticker sticker-3">
-                <i class="fab fa-react"></i>
-            </div>
-            <button id="openBook" class="cover-open-btn">
-                <span>Abrir caderno</span>
-                <i class="fas fa-arrow-right"></i>
-            </button>
-        </div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfólio · Gravataí/RS · todo o Brasil (remoto)</p>
+    <h1>Marcos Santos da Silva</h1>
+    <p class="role">Desenvolvedor Full Stack — 29 anos de experiência</p>
+    <p class="lead">Programo desde 1997. Forte em .NET/C#, Angular e bancos de dados, com anos de sistemas críticos de RH/DP e ERP. Hoje também faço sites para pequenos negócios na Sites Que Vendem, desde abril de 2026. Disponível para oportunidades, com disponibilidade imediata.</p>
+    <nav class="cta-row" aria-label="Contato rápido">
+      <a class="btn btn-whats" href="https://wa.me/5551984228067" target="_blank" rel="noopener">WhatsApp (51) 98422-8067</a>
+      <a class="btn btn-mail" href="mailto:masilva.arcs@gmail.com">masilva.arcs@gmail.com</a>
+      <a class="btn btn-sites" href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener">Sites Que Vendem — clientes e preços</a>
+    </nav>
+    <p class="meta">LinkedIn: <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener" style="color:#9fd8c3">linkedin.com/in/marcosprogramador</a> · GitHub: <a href="https://github.com/masilvaarcs" target="_blank" rel="noopener" style="color:#9fd8c3">github.com/masilvaarcs</a></p>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-label="Resumo">
+    <div class="stats">
+      <div class="stat"><b>29</b><span>anos de experiência</span></div>
+      <div class="stat"><b>8</b><span>projetos em destaque</span></div>
+      <div class="stat"><b>.NET</b><span>C# · Angular · bancos</span></div>
     </div>
-
-    <!-- NOTEBOOK INTERIOR -->
-    <div id="notebook" class="notebook hidden">
-        <!-- Spiral binding -->
-        <div class="spiral">
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-            <div class="spiral-ring"></div>
-        </div>
-
-        <!-- Tab Navigation (like real notebook tabs) -->
-        <nav class="tabs">
-            <button class="tab active" data-page="about">
-                <i class="fas fa-user"></i>
-                <span>Sobre</span>
-            </button>
-            <button class="tab" data-page="projects">
-                <i class="fas fa-code-branch"></i>
-                <span>Projetos</span>
-            </button>
-            <button class="tab" data-page="skills">
-                <i class="fas fa-laptop-code"></i>
-                <span>Skills</span>
-            </button>
-            <button class="tab" data-page="contact">
-                <i class="fas fa-envelope"></i>
-                <span>Contato</span>
-            </button>
-        </nav>
-
-        <!-- Page content -->
-        <div class="page-container">
-            <!-- ABOUT PAGE -->
-            <section id="page-about" class="page active">
-                <div class="page-lines"></div>
-                <div class="page-margin"></div>
-                <div class="page-content">
-                    <div class="handwritten-header">
-                        <h2>Sobre mim</h2>
-                        <div class="underline-sketch"></div>
-                    </div>
-                    
-                    <div class="profile-card">
-                        <div class="profile-avatar">
-                            <img id="avatarImg" src="data:image/jpeg;base64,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" alt="Marcos Silva">
-                        </div>
-                        <div class="profile-info">
-                            <h3 class="handwritten">Marcos Silva</h3>
-                            <p class="typed-text">Desenvolvedor Full Stack Sênior com 29 anos de experiência em .NET/C#, Angular e bancos de dados. Atualmente desenvolvedor autônomo na Sites Que Vendem, desde abril de 2026, e disponível para oportunidades.</p>
-                            
-                            <div class="sticky-note yellow">
-                                <div class="sticky-pin"></div>
-                                <p><i class="fas fa-map-marker-alt"></i> Gravataí/RS, Brasil</p>
-                                <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/5551984228067" target="_blank" rel="noopener">(51) 98422-8067</a></p>
-                                <p><i class="fas fa-envelope"></i> <a href="mailto:masilva.arcs@gmail.com">masilva.arcs@gmail.com</a></p>
-                                <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank">marcosprogramador</a></p>
-                                <p><i class="fab fa-github"></i> <a href="https://github.com/masilvaarcs" target="_blank">masilvaarcs</a></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="stats-row">
-                        <div class="stat-card doodle-border">
-                            <span class="stat-number" id="repoCount">8</span>
-                            <span class="stat-label">Projetos em destaque</span>
-                        </div>
-                        <div class="stat-card doodle-border">
-                            <span class="stat-number" id="langCount">3</span>
-                            <span class="stat-label">Linguagens</span>
-                        </div>
-                        <div class="stat-card doodle-border">
-                            <span class="stat-number" id="starCount">29</span>
-                            <span class="stat-label">Anos de experiência</span>
-                        </div>
-                    </div>
-
-                    <div style="text-align:center;margin-top:1.25rem;">
-                        <a href="perfil-tecnico.html" style="
-                            display:inline-flex;
-                            align-items:center;
-                            gap:8px;
-                            font-family:var(--font-mono);
-                            font-size:0.8rem;
-                            color:var(--ink-blue);
-                            text-decoration:none;
-                            padding:8px 22px;
-                            border:2px solid var(--ink-blue);
-                            border-radius:25px;
-                            transition:all 0.25s;
-                            background:transparent;
-                        " onmouseover="this.style.background='var(--ink-blue)';this.style.color='#fff';"
-                           onmouseout="this.style.background='transparent';this.style.color='var(--ink-blue)';">
-                            📋 Ver perfil técnico completo →
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PROJECTS PAGE -->
-            <section id="page-projects" class="page">
-                <div class="page-lines"></div>
-                <div class="page-margin"></div>
-                <div class="page-content">
-                    <div class="handwritten-header">
-                        <h2>Projetos em destaque</h2>
-                        <div class="underline-sketch"></div>
-                    </div>
-
-                    <div class="filter-row">
-                        <button class="filter-btn active" data-filter="all">Todos</button>
-                        <button class="filter-btn" data-filter="Python">Python</button>
-                        <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
-                        <button class="filter-btn" data-filter="C#">C#</button>
-                        <button class="filter-btn" data-filter="TypeScript">TypeScript</button>
-                    </div>
-
-                    <div id="projectsGrid" class="projects-grid">
-                        <div class="loading-sketch">
-                            <div class="pencil-loader"></div>
-                            <p>Carregando projetos selecionados...</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SKILLS PAGE -->
-            <section id="page-skills" class="page">
-                <div class="page-lines"></div>
-                <div class="page-margin"></div>
-                <div class="page-content">
-                    <div class="handwritten-header">
-                        <h2>Hard Skills</h2>
-                        <div class="underline-sketch"></div>
-                    </div>
-
-                    <div class="skills-notebook">
-                        <div class="skill-category">
-                            <h3 class="category-title"><i class="fas fa-server"></i> Backend</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag python">Python</span>
-                                <span class="skill-tag python">Flask</span>
-                                <span class="skill-tag csharp">C#</span>
-                                <span class="skill-tag csharp">.NET</span>
-                                <span class="skill-tag csharp">ASP.NET Core</span>
-                                <span class="skill-tag js">Node.js</span>
-                                <span class="skill-tag js">Express</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h3 class="category-title"><i class="fas fa-palette"></i> Frontend</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag js">React</span>
-                                <span class="skill-tag ts">Angular</span>
-                                <span class="skill-tag ts">TypeScript</span>
-                                <span class="skill-tag js">JavaScript</span>
-                                <span class="skill-tag html">HTML5</span>
-                                <span class="skill-tag css">CSS3</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h3 class="category-title"><i class="fas fa-database"></i> Dados & DevOps</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag python">Pandas</span>
-                                <span class="skill-tag python">Plotly</span>
-                                <span class="skill-tag python">Streamlit</span>
-                                <span class="skill-tag docker">Docker</span>
-                                <span class="skill-tag db">SQLite</span>
-                                <span class="skill-tag db">SQL</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h3 class="category-title"><i class="fas fa-vial"></i> Testes & Qualidade</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag python">pytest</span>
-                                <span class="skill-tag python">Behave (BDD)</span>
-                                <span class="skill-tag python">TDD</span>
-                                <span class="skill-tag js">Jest</span>
-                                <span class="skill-tag csharp">LINQ</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- CONTACT PAGE -->
-            <section id="page-contact" class="page">
-                <div class="page-lines"></div>
-                <div class="page-margin"></div>
-                <div class="page-content">
-                    <div class="handwritten-header">
-                        <h2>Contato</h2>
-                        <div class="underline-sketch"></div>
-                    </div>
-
-                    <div class="contact-cards">
-                        <a href="https://wa.me/5551984228067" target="_blank" rel="noopener" class="contact-card sticky-note blue">
-                            <div class="sticky-pin"></div>
-                            <i class="fab fa-whatsapp fa-2x"></i>
-                            <h3>WhatsApp</h3>
-                            <p>(51) 98422-8067</p>
-                        </a>
-                        <a href="mailto:masilva.arcs@gmail.com" class="contact-card sticky-note pink">
-                            <div class="sticky-pin"></div>
-                            <i class="fas fa-envelope fa-2x"></i>
-                            <h3>E-mail</h3>
-                            <p>masilva.arcs@gmail.com</p>
-                        </a>
-                        <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener" class="contact-card sticky-note blue">
-                            <div class="sticky-pin"></div>
-                            <i class="fab fa-linkedin fa-2x"></i>
-                            <h3>LinkedIn</h3>
-                            <p>marcosprogramador</p>
-                        </a>
-                        <a href="https://github.com/masilvaarcs" target="_blank" rel="noopener" class="contact-card sticky-note green">
-                            <div class="sticky-pin"></div>
-                            <i class="fab fa-github fa-2x"></i>
-                            <h3>GitHub</h3>
-                            <p>masilvaarcs</p>
-                        </a>
-                        <a href="https://drive.google.com/file/d/1G4jCOAyv61Dr6J5myUGUlcqSTpSvOmY4/view?usp=drivesdk" target="_blank" rel="noopener" class="contact-card sticky-note yellow">
-                            <div class="sticky-pin"></div>
-                            <i class="fas fa-file-pdf fa-2x"></i>
-                            <h3>Currículo</h3>
-                            <p>Baixar PDF</p>
-                        </a>
-                    </div>
-
-                    <div class="torn-paper-note">
-                        <p class="handwritten">"O melhor código é aquele que resolve problemas reais e é fácil de entender."</p>
-                        <span class="signature">— Marcos</span>
-                    </div>
-                </div>
-            </section>
-        </div>
+  </section>
+  <section id="projetos">
+    <h2>Projetos em destaque</h2>
+    <div class="grid">
+      <article class="card"><h3>service-health-dashboard</h3><p>BrApiMonitor — monitor de saúde em tempo real para APIs públicas brasileiras. Blazor Server .NET 10 + SignalR + SQLite.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/service-health-dashboard" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
+      <article class="card"><h3>smart-menu-saas</h3><p>SmartMenu SaaS — plataforma de cardápios digitais com QR Code. Blazor WASM .NET 10 + Minimal APIs + SQLite + JWT.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/smart-menu-saas" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
+      <article class="card"><h3>job-classifier-dotnet</h3><p>Serviço gRPC em .NET (ASP.NET Core) — Job Classifier.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/job-classifier-dotnet" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
+      <article class="card"><h3>congregation-meeting-scheduler</h3><p>Programação mecânica de reuniões congregacionais — FastAPI + Vue.js 3 + MongoDB + Docker, com exportação Excel/PDF formatada.</p><span class="lang">Python</span><a href="https://github.com/masilvaarcs/congregation-meeting-scheduler" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
+      <article class="card"><h3>stack-radar</h3><p>PDF → PyMuPDF → RabbitMQ → WebSocket → interface ao vivo. FastAPI + pika + Docker.</p><span class="lang">HTML</span><a href="https://github.com/masilvaarcs/stack-radar" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
+      <article class="card"><h3>smart-gallery-maui</h3><p>Cliente multiplataforma .NET MAUI 10 para Smart Gallery AWS: galeria, upload com tags de IA e dashboard em 4 plataformas. MVVM + CommunityToolkit.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/smart-gallery-maui" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
+      <article class="card"><h3>banana-auth-api</h3><p>Serviço de autenticação e emissão de tokens JWT — Banana Ltda. Room Booking System.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/banana-auth-api" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
+      <article class="card"><h3>mural-digital-maui</h3><p>Gerador de mural on-line para WhatsApp — .NET MAUI.</p><span class="lang">C#</span><a href="https://github.com/masilvaarcs/mural-digital-maui" target="_blank" rel="noopener">Abrir no GitHub →</a></article>
     </div>
-
-    <script src="app.js"></script>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-box"><h3>Backend</h3><ul class="tags"><li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>APIs REST</li><li>RabbitMQ</li><li>Python</li></ul></div>
+      <div class="skill-box"><h3>Frontend</h3><ul class="tags"><li>Angular</li><li>TypeScript</li><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul></div>
+      <div class="skill-box"><h3>Bancos de dados</h3><ul class="tags"><li>SQL Server</li><li>PostgreSQL</li><li>Oracle</li><li>MongoDB</li><li>PL/SQL</li></ul></div>
+      <div class="skill-box"><h3>Qualidade &amp; entrega</h3><ul class="tags"><li>TDD</li><li>Docker</li><li>CI/CD</li><li>Azure</li><li>Cloudflare</li><li>Git</li></ul></div>
+    </div>
+    <p style="margin-top:16px"><a href="perfil-tecnico.html"><b>Ver perfil técnico completo →</b></a></p>
+  </section>
+  <section id="contato">
+    <h2>Contato</h2>
+    <div class="contact">
+      <a href="https://wa.me/5551984228067" target="_blank" rel="noopener"><b>WhatsApp</b><span>(51) 98422-8067</span></a>
+      <a href="mailto:masilva.arcs@gmail.com"><b>E-mail</b><span>masilva.arcs@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" rel="noopener"><b>LinkedIn</b><span>marcosprogramador</span></a>
+      <a href="https://github.com/masilvaarcs" target="_blank" rel="noopener"><b>GitHub</b><span>masilvaarcs</span></a>
+      <a href="https://sitesquevendem.pages.dev/" target="_blank" rel="noopener"><b>Sites Que Vendem</b><span>clientes e preços</span></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Marcos Santos da Silva · Gravataí/RS · Portfólio v2.0</p>
+  <p>“O melhor código é aquele que resolve problemas reais e é fácil de entender.” — Marcos</p>
+</footer>
 </body>
 </html>
